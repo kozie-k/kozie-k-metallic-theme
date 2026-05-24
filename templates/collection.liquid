@@ -1,0 +1,114 @@
+<style>
+  .collection-page {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+  }
+  .collection-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .collection-header h1 {
+    font-size: 56px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #A9A9A9 0%, #808080 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  .collection-header p {
+    color: #CCCCCC;
+    font-size: 18px;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+  .product-card {
+    background: #0a0a0a;
+    border: 2px solid #A9A9A9;
+    transition: all 0.3s ease;
+  }
+  .product-card:hover {
+    border-color: #FFFFFF;
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(169, 169, 169, 0.3);
+  }
+  .product-image {
+    width: 100%;
+    height: 280px;
+    background: #000000;
+    overflow: hidden;
+  }
+  .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .product-card:hover .product-image img {
+    transform: scale(1.05);
+  }
+  .product-info {
+    padding: 20px;
+    color: #FFFFFF;
+  }
+  .product-name {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #A9A9A9;
+    text-transform: uppercase;
+  }
+  .product-price {
+    font-size: 24px;
+    font-weight: 900;
+    color: #A9A9A9;
+    margin-bottom: 15px;
+  }
+  .product-button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #A9A9A9 0%, #808080 100%);
+    color: #000000;
+    border: none;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .product-button:hover {
+    background: transparent;
+    color: #A9A9A9;
+    border: 2px solid #A9A9A9;
+  }
+</style>
+
+<div class="collection-page">
+  <div class="collection-header">
+    <h1>{{ collection.title }}</h1>
+    {% if collection.description %}
+      <p>{{ collection.description }}</p>
+    {% endif %}
+  </div>
+  <div class="products-grid">
+    {% for product in collection.products %}
+      <div class="product-card">
+        <div class="product-image">
+          {% if product.featured_image %}
+            <img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}">
+          {% endif %}
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">{{ product.title }}</h3>
+          <p class="product-price">{{ product.price | money }}</p>
+          <a href="{{ product.url }}" class="product-button">View</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

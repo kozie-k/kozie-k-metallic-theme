@@ -1,0 +1,134 @@
+<style>
+  .product-page {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+  }
+  .product-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .product-gallery {
+    background: #0a0a0a;
+    padding: 30px;
+    border: 2px solid #A9A9A9;
+    box-shadow: 0 10px 40px rgba(169, 169, 169, 0.2);
+  }
+  .product-gallery img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+  }
+  .product-details h1 {
+    font-size: 48px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #A9A9A9 0%, #808080 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  .product-details .price {
+    font-size: 32px;
+    color: #A9A9A9;
+    font-weight: 900;
+    margin-bottom: 30px;
+  }
+  .product-details .description {
+    color: #CCCCCC;
+    margin-bottom: 30px;
+    line-height: 1.6;
+  }
+  .product-options {
+    margin-bottom: 30px;
+  }
+  .product-option {
+    margin-bottom: 20px;
+  }
+  .product-option label {
+    display: block;
+    color: #A9A9A9;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .product-option select,
+  .product-option input {
+    width: 100%;
+    padding: 12px;
+    background: #0a0a0a;
+    color: #FFFFFF;
+    border: 2px solid #A9A9A9;
+    font-size: 16px;
+  }
+  .add-to-cart {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #A9A9A9 0%, #808080 100%);
+    color: #000000;
+    border: none;
+    font-weight: 900;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(169, 169, 169, 0.3);
+  }
+  .add-to-cart:hover {
+    background: transparent;
+    color: #A9A9A9;
+    border: 2px solid #A9A9A9;
+  }
+  @media (max-width: 768px) {
+    .product-container {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .product-details h1 {
+      font-size: 32px;
+    }
+  }
+</style>
+
+<div class="product-page">
+  <div class="product-container">
+    <div class="product-gallery">
+      {% if product.featured_image %}
+        <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title }}">
+      {% endif %}
+    </div>
+    <div class="product-details">
+      <h1>{{ product.title }}</h1>
+      <div class="price">{{ product.price | money }}</div>
+      <div class="description">
+        {{ product.description }}
+      </div>
+      <form method="post" action="/cart/add" class="product-form">
+        <div class="product-options">
+          {% for option in product.options %}
+            <div class="product-option">
+              <label for="{{ option }}">{{ option }}</label>
+              <select name="options[{{ option }}]" id="{{ option }}">
+                {% for variant in product.variants %}
+                  <option value="{{ variant.option1 }}">{{ variant.option1 }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          {% endfor %}
+          <div class="product-option">
+            <label for="quantity">Quantity</label>
+            <input type="number" name="quantity" id="quantity" value="1" min="1">
+          </div>
+        </div>
+        <button type="submit" class="add-to-cart">Add to Cart</button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<style>
+  .portrait-gallery {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 20px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .gallery-image {
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #A9A9A9;
+    box-shadow: 0 10px 40px rgba(169, 169, 169, 0.2);
+    transition: transform 0.3s ease;
+  }
+  .gallery-image:hover {
+    transform: scale(1.02);
+  }
+  .gallery-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery-content h2 {
+    font-size: 48px;
+    font-weight: 900;
+    color: #A9A9A9;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+  }
+  .gallery-content p {
+    color: #CCCCCC;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+  }
+  .cta-button {
+    display: inline-block;
+    padding: 15px 50px;
+    background: linear-gradient(135deg, #A9A9A9 0%, #808080 100%);
+    color: #000000;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: 2px solid #A9A9A9;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .cta-button:hover {
+    background: transparent;
+    color: #A9A9A9;
+  }
+  @media (max-width: 768px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .gallery-content h2 {
+      font-size: 32px;
+    }
+  }
+</style>
+
+<section class="portrait-gallery">
+  <div class="gallery-grid">
+    <div class="gallery-image">
+      <img src="https://via.placeholder.com/500x600?text=Portrait" alt="Street Portrait">
+    </div>
+    <div class="gallery-content">
+      <h2>The Kozie K Story</h2>
+      <p>Raw street style meets premium quality. Every piece tells a story of authenticity and edge. We're not just selling clothes—we're selling attitude, rebellion, and pure street culture.</p>
+      <p>From the streets to your wardrobe. Kozie K is where metallic meets grit, where style meets substance.</p>
+      <a href="/pages/about" class="cta-button">Learn More</a>
+    </div>
+  </div>
+</section>

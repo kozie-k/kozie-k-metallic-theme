@@ -1,0 +1,102 @@
+<style>
+  .footer {
+    background: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
+    color: #FFFFFF;
+    padding: 60px 20px 20px;
+    margin-top: 60px;
+    border-top: 3px solid #A9A9A9;
+  }
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-section h3 {
+    color: #A9A9A9;
+    font-size: 16px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .footer-section a {
+    display: block;
+    color: #CCCCCC;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+    font-size: 14px;
+  }
+  .footer-section a:hover {
+    color: #A9A9A9;
+  }
+  .social-links {
+    display: flex;
+    gap: 15px;
+  }
+  .social-links a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #A9A9A9 0%, #808080 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000000;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+  }
+  .social-links a:hover {
+    transform: scale(1.1) rotate(10deg);
+  }
+  .footer-bottom {
+    border-top: 1px solid #333333;
+    padding-top: 30px;
+    text-align: center;
+    color: #999999;
+    font-size: 12px;
+  }
+  @media (max-width: 768px) {
+    .footer-container {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>Shop</h3>
+      <a href="/collections/all">All Products</a>
+      <a href="/collections/new">New Arrivals</a>
+      <a href="/collections/sale">Sale</a>
+    </div>
+    <div class="footer-section">
+      <h3>About</h3>
+      <a href="/pages/about">About Us</a>
+      <a href="/pages/contact">Contact</a>
+      <a href="/pages/faq">FAQ</a>
+    </div>
+    <div class="footer-section">
+      <h3>Policies</h3>
+      <a href="/policies/privacy-policy">Privacy Policy</a>
+      <a href="/policies/terms-of-service">Terms of Service</a>
+      <a href="/policies/refund-policy">Refund Policy</a>
+    </div>
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <div class="social-links">
+        <a href="#" title="Instagram">📷</a>
+        <a href="#" title="Twitter">𝕏</a>
+        <a href="#" title="Facebook">f</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Kozie K. All rights reserved. | Metallic Street Style Theme</p>
+  </div>
+</footer>

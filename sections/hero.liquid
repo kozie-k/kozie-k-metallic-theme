@@ -1,0 +1,113 @@
+<style>
+  .hero {
+    position: relative;
+    height: 700px;
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #FFFFFF;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle, rgba(169, 169, 169, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.3;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    animation: fadeInUp 1s ease;
+  }
+  .hero-logo {
+    font-size: 120px;
+    font-weight: 900;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #A9A9A9 0%, #808080 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.8));
+    text-transform: uppercase;
+    letter-spacing: 4px;
+  }
+  .hero h1 {
+    font-size: 64px;
+    font-weight: 900;
+    margin: 0 0 20px 0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #FFFFFF;
+    text-shadow: 4px 4px 12px rgba(0, 0, 0, 0.9);
+  }
+  .hero p {
+    font-size: 28px;
+    margin: 20px 0 40px 0;
+    color: #A9A9A9;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    font-weight: 600;
+  }
+  .cta-button {
+    display: inline-block;
+    padding: 18px 60px;
+    background: linear-gradient(135deg, #A9A9A9 0%, #808080 100%);
+    color: #000000;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: 2px solid #A9A9A9;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(169, 169, 169, 0.3);
+  }
+  .cta-button:hover {
+    background: transparent;
+    color: #A9A9A9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(169, 169, 169, 0.5);
+  }
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @media (max-width: 768px) {
+    .hero {
+      height: 500px;
+    }
+    .hero-logo {
+      font-size: 72px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 42px;
+    }
+    .hero p {
+      font-size: 20px;
+    }
+  }
+</style>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-logo">Kozie K</div>
+    <h1>Metallic Street Style</h1>
+    <p>Raw. Edgy. Authentic.</p>
+    <a href="/collections/all" class="cta-button">Shop Now</a>
+  </div>
+</section>

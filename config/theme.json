@@ -1,0 +1,14 @@
+{
+  "name": "Kozie K Metallic",
+  "id": 987654321,
+  "role": "main",
+  "theme_store_id": null,
+  "presets": {
+    "Default": {
+      "colors": {
+        "primary": "#000000",
+        "accent": "#A9A9A9"
+      }
+    }
+  }
+}
